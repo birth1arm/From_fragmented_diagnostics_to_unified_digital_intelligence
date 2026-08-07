@@ -1,0 +1,13 @@
+MIMIC-CXR-JPG v2.1.0 | credentialed | https://physionet.org/content/mimic-cxr-jpg/2.1.0/
+MIMIC-IV v3.1 | credentialed | https://physionet.org/content/mimiciv/3.1/
+ChestX-ray14 | open | https://nihcc.app.box.com/v/ChestXray-NIHCC
+RSNA Pneumonia Detection Challenge | registered | https://www.kaggle.com/c/rsna-pneumonia-detection-challenge
+CheXpert | registered | https://aimi.stanford.edu/datasets/chexpert-chest-x-rays
+VinDr-CXR v1.0.0 | credentialed | https://physionet.org/content/vindr-cxr/1.0.0/
+BRAX v1.1.0 | credentialed | https://physionet.org/content/brax/1.1.0/
+BIMCV-COVID19+ | registered | https://bimcv.cipf.es/bimcv-projects/bimcv-covid19/
+PadChest | registered | https://bimcv.cipf.es/bimcv-projects/padchest/
+Shenzhen Hospital CXR Set | open | https://www.lhncbc.nlm.nih.gov/LHC-publications/pubs/TuberculosisChestXrayDatasets.html
+Montgomery County CXR Set | open | https://www.lhncbc.nlm.nih.gov/LHC-publications/pubs/TuberculosisChestXrayDatasets.html
+TB Portals | data use agreement | https://data.niaid.nih.gov/resources?id=dde_9142024b72770a67
+SIIM-FISABIO-RSNA COVID-19 Detection | registered | https://www.kaggle.com/competitions/siim-covid19-detection

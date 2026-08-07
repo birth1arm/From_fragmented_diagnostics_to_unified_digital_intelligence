@@ -1,0 +1,79 @@
+backbone:
+  visual_model: microsoft/BiomedCLIP-PubMedBERT_256-vit_large_patch14_336
+  decoder_model: meta-llama/Llama-3.3-70B-Instruct
+  projection_checkpoint: LLaVA-Next-Med
+  image_size: 384
+  patch_size: 14
+  visual_width: 1024
+  projected_width: 4096
+  visual_tokens: 32
+  context_length: 8192
+  qlora_rank: 128
+  qlora_alpha: 256
+  qlora_dropout: 0.05
+  decoder_bits: 4
+  disease_classes: 3
+anchors:
+  count: 12
+  width: 1024
+  projected_width: 256
+  temperature: 0.5
+  sinkhorn_epsilon: 0.05
+  sinkhorn_tolerance: 0.00001
+  sinkhorn_iterations: 200
+  initialization_std: 0.02
+calibration:
+  bins: 10
+  bandwidth: 0.05
+  calibration_weight: 0.1
+  brier_weight: 0.05
+  net_benefit_weight: 0.2
+  ordering_weight: 1.0
+  calibration_warmup_steps: 1000
+  subgroup_count: 5
+training:
+  optimizer: adamw
+  backbone_lr: 0.0001
+  decoder_lr: 0.00005
+  anchor_lr: 0.0003
+  projection_lr: 0.0003
+  weight_decay: 0.01
+  warmup_steps: 1500
+  warmup_epochs: 3
+  joint_epochs: 7
+  micro_batch_size: 4
+  gradient_accumulation: 8
+  world_size: 8
+  precision: bf16
+  gradient_clip: 1.0
+  seed: 42
+  seeds: [42, 43, 89, 137, 211, 313, 401, 503, 601, 743]
+  fsdp: true
+  tensor_parallel: 8
+  activation_checkpointing: true
+  flash_attention: true
+evaluation:
+  bootstrap_resamples: 1000
+  bootstrap_method: BCa
+  fixed_specificity: 0.95
+  decision_threshold_min: 0.05
+  decision_threshold_max: 0.25
+  decision_threshold_steps: 201
+  familywise_alpha: 0.05
+  subgroup_fdr: 0.1
+  calibration_bins: 10
+data:
+  manifest: data/manifest.csv
+  image_root: data/images
+  patient_column: patient_id
+  image_column: image_path
+  label_column: label
+  cohort_column: cohort
+  geographic_column: geography
+  disease_column: disease
+  sex_column: sex
+  age_column: age_stratum
+  severity_column: severity
+  workers: 16
+  pin_memory: true
+  persistent_workers: true
